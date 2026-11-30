@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#123047"><meta name="description" content="Gestão de orçamentos, vendas e estoque para eletricistas.">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="icon-192.png">
+<title>Elétrica Fácil</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><div><div class="brand">⚡ Elétrica Fácil</div><small>Orçamentos · Vendas · Estoque</small></div><button id="installBtn" class="secondary hidden">Instalar</button></header>
+<nav id="nav">
+<button data-page="dashboard" class="active">Início</button><button data-page="quotes">Orçamentos</button><button data-page="sales">Vendas</button><button data-page="stock">Estoque</button><button data-page="clients">Clientes</button><button data-page="catalog">Produtos/serviços</button>
+</nav>
+<main>
+<section id="dashboard" class="page active">
+<h1>Painel</h1><div class="stats" id="stats"></div>
+<div class="quick"><button class="primary" data-action="new-quote">＋ Novo orçamento</button><button data-action="new-sale">＋ Registrar venda</button></div>
+<div class="panel"><h2>Atividade recente</h2><div id="recent"></div></div>
+<div class="notice">Seus dados ficam salvos neste aparelho. Faça cópias de segurança regularmente.</div>
+</section>
+<section id="quotes" class="page"><div class="heading"><h1>Orçamentos</h1><button class="primary" data-action="new-quote">＋ Criar</button></div><input class="search" id="quoteSearch" placeholder="Buscar por cliente ou número"><div id="quoteList"></div></section>
+<section id="sales" class="page"><div class="heading"><h1>Vendas</h1><button class="primary" data-action="new-sale">＋ Registrar</button></div><input class="search" id="saleSearch" placeholder="Buscar venda ou cliente"><div id="saleList"></div></section>
+<section id="stock" class="page"><div class="heading"><h1>Estoque</h1><button class="primary" data-action="stock-move">＋ Movimentar</button></div><input class="search" id="stockSearch" placeholder="Buscar produto"><div id="stockList"></div></section>
+<section id="clients" class="page"><div class="heading"><h1>Clientes</h1><button class="primary" data-action="add-client">＋ Novo</button></div><input class="search" id="clientSearch" placeholder="Buscar cliente"><div id="clientList"></div></section>
+<section id="catalog" class="page"><div class="heading"><h1>Produtos e serviços</h1><button class="primary" data-action="add-item">＋ Novo item</button></div><input class="search" id="itemSearch" placeholder="Buscar produto ou serviço"><div id="itemList"></div></section>
+</main>
+<dialog id="modal"><form method="dialog" id="modalForm"><div class="modalHead"><h2 id="modalTitle"></h2><button class="iconBtn" value="cancel" aria-label="Fechar">✕</button></div><div id="modalBody"></div><div class="modalFoot"><button value="cancel" class="secondary">Cancelar</button><button id="saveBtn" class="primary" value="default">Salvar</button></div></form></dialog>
+<div id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
